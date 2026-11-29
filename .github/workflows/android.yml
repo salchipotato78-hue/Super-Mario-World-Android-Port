@@ -40,6 +40,8 @@ jobs:
           git clone --depth 1 --branch release-2.30.9 https://github.com/libsdl-org/SDL.git android/app/src/main/cpp/SDL
           mkdir -p android/app/src/main/java/org/libsdl/app
           cp android/app/src/main/cpp/SDL/android-project/app/src/main/java/org/libsdl/app/*.java android/app/src/main/java/org/libsdl/app/
+          # setup-gradle valida todos los gradle-wrapper.jar del checkout; SDL no necesita jars para compilar.
+          find android/app/src/main/cpp/SDL -name '*.jar' -delete
 
       - uses: gradle/actions/setup-gradle@v4
         with:
