@@ -1,7 +1,7 @@
 # Super Mario World para Android
 
 La app se compila sola con GitHub Actions (workflow `android-apk`) y genera `app-debug.apk`.
-El APK no lleva ROM ni assets: tú generas `smw_assets.dat` con tu propia ROM.
+El APK no lleva ROM ni assets: necesitas generar `smw_assets.dat` con tu propia ROM.
 
 ## 1. Generar smw_assets.dat (en tu PC)
 
@@ -12,23 +12,22 @@ El APK no lleva ROM ni assets: tú generas `smw_assets.dat` con tu propia ROM.
    ```
 3. Se crea `smw_assets.dat`. Ese archivo no se sube al repo.
 
-## 2. Copiarlo al teléfono
+## 2. Pasarlo al teléfono
 
-La app lee desde su carpeta privada:
+Al abrir la app, si no hay `smw_assets.dat`, se abre el selector de archivos del teléfono.
+Elige el archivo (puedes tenerlo en Descargas, en el almacenamiento interno o en una USB OTG).
+La app lo valida y lo guarda en su carpeta privada. No necesitas acceder a `Android/data`.
 
-```
-Android/data/com.smwport.mario/files/smw_assets.dat
-```
-
-Con adb:
+Si prefieres copiarlo por adb:
 ```sh
 adb push smw_assets.dat /sdcard/Android/data/com.smwport.mario/files/
 ```
 
-La primera vez que abras la app se copia `smw.ini` ahí. Puedes editarlo.
-Las partidas se guardan en `saves/` dentro de esa misma carpeta.
+Las partidas se guardan en `saves/` dentro de la carpeta de la app.
+`smw.ini` se copia la primera vez y puedes editarlo.
 
 ## 3. Controles
 
 Cruceta a la izquierda; A, B, X, Y a la derecha; L y R arriba; SEL, START y RUN abajo.
 RUN mantiene Y pulsada hasta que lo vuelves a tocar.
+Toca MENÚ (abajo al centro) para mover, cambiar el tamaño o restablecer los botones.
