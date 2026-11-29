@@ -778,6 +778,8 @@ void ExtObj00_ScreenExit(uint8 k) {  // 0da512
     misc_subscreen_exit_properties[v2] = loadlvl_R11 & 0xf;
     flag_use_secondary_entrance = (loadlvl_R11 >> 1) & 1;
   } else {
+    // Igual que la ROM vanilla (0D:A512): props = bit 0; la bandera secundaria es global y
+    // toma R11>>1 sin máscara. Al volver, LoadLevel la lee tal cual (05:D7D4).
     misc_subscreen_exit_properties[v2] = loadlvl_R11 & 1;
     flag_use_secondary_entrance = loadlvl_R11 >> 1;
   }

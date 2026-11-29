@@ -2343,6 +2343,13 @@ bool LoadLevel() {  // 05d796
   uint8 r2 = 0;  // todo: what is R2 here?
 
   flag_override_no_yoshi_intro_for_midway_entrance = 0;
+  // Al volver de un sublevel la bandera la dejó el último objeto de salida procesado (como en vanilla),
+  // así que solo se limpia al entrar desde el mapa.
+  if (!counter_sublevels_entered)
+    flag_use_secondary_entrance = 0;
+  // El hielo (y con él la velocidad de algunos sprites) no se reiniciaba al cargar otro nivel:
+  // quedaba activo al volver de una fase. Se limpia aquí; el nivel lo vuelve a activar si lo necesita.
+  flag_ice_level = 0;
   if (in_yoshi_wings_bonus_area || flag_active_bonus_game)
     LoadLevel_05DBAC();
   if (counter_sublevels_entered) {
@@ -2350,6 +2357,8 @@ bool LoadLevel() {  // 05d796
     r14w = (ow_players_map[(uint8)player_current_characterx4 >> 2] != 0) << 8 | misc_subscreen_exit_entrance_number_lo[v0];
    
     r14w = LmHook_LoadLevelInfo_A(r14w, v0);
+    // Vanilla usa la bandera global dejada por el último objeto de salida procesado (no la de la pantalla).
+    // En LM la define LmHook_LoadLevelInfo_A.
 
     if (flag_use_secondary_entrance) {
       uint16 j = r14w;
@@ -2368,7 +2377,8 @@ bool LoadLevel() {  // 05d796
           return true;
         r2 = tt;
       } else {
-        misc_level_header_entrance_settings = kLm5FE00[j] & 7;
+        // Vanilla (05:D7xx): LDA $FE00,Y ; AND #$07 ; STA $192A. kLm5FE00 solo existe con Lunar Magic.
+        misc_level_header_entrance_settings = kLevelInfo_05FE00[j] & 7;
       }
     }
   } else {

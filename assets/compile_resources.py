@@ -325,6 +325,7 @@ def print_all(args):
   add_asset_uint8('kLevelInfo_05F200', util.get_bytes(0x5f200, 0x200))  
   add_asset_uint8('kLevelInfo_05F400', util.get_bytes(0x5f400, 0x200))
   add_asset_uint8('kLevelInfo_05F600', util.get_bytes(0x5f600, 0x200))
+  add_asset_uint8('kLevelInfo_05FE00', util.get_bytes(0x5fe00, 0x200))
 
   add_asset_uint8('kLoadLevel_DATA_05D608', util.get_bytes(0x5D608, 0x100))
 
@@ -632,9 +633,17 @@ def print_all(args):
     add_asset_uint8('kLmLevelData5DC8A', util.get_bytes(get_24(0x5DC8B), 512) if lm_load_level else b'')    
     add_asset_uint8('kLm5FE00', util.get_bytes(get_24(0x5DC81), 512) if lm_load_level else b'')    
 
-    add_asset_uint8('kLevelInfo_05F800', util.get_bytes(get_24(0xde191), 0x200) if lm_load_level else b'')
-    add_asset_uint8('kLevelInfo_05FA00', util.get_bytes(get_24(0xde198), 0x200) if lm_load_level else b'')
-    add_asset_uint8('kLevelInfo_05FC00', util.get_bytes(get_24(0xde19f), 0x200) if lm_load_level else b'')
+    # Salida secundaria de sublevel: estas tablas (05F800/05FA00/05FC00) estaban solo para
+    # Lunar Magic (punteros en 0xDE19x). En ROM vanilla quedaban vacías y LoadLevel leía
+    # ceros: al salir por una tubería con bit de entrada secundaria cargaba otro nivel.
+    # Con ROM vanilla se leen de sus direcciones fijas, igual que 05F000-05F600.
+    if lm_load_level:
+      sec_info_addrs = (get_24(0xde191), get_24(0xde198), get_24(0xde19f))
+    else:
+      sec_info_addrs = (0x5f800, 0x5fa00, 0x5fc00)
+    add_asset_uint8('kLevelInfo_05F800', util.get_bytes(sec_info_addrs[0], 0x200))
+    add_asset_uint8('kLevelInfo_05FA00', util.get_bytes(sec_info_addrs[1], 0x200))
+    add_asset_uint8('kLevelInfo_05FC00', util.get_bytes(sec_info_addrs[2], 0x200))
     lm_feat.flags |= kLmFeature_LoadLevel if lm_load_level else 0
 
   add_load_level_stuff()
