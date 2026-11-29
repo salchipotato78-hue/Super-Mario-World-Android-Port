@@ -1,13 +1,8 @@
-# smw
-A reimplementation of Super Mario World.
+<img width="3840" height="1152" alt="Super_Mario_World_game_logo svg" src="https://github.com/user-attachments/assets/8e44114e-23ed-4dbb-a847-d45302905d7b" />
 
-Our discord server is: https://discord.gg/AJJbJAzNNJ
+## Super Mario World Android Port
 
-## About
-
-This is a reverse engineered clone of Super Mario World.
-
-It reimplements all parts of the original game and a bunch of mods added by Lunar Magic. The game is playable from start to end.
+SMW is a reverse engineered clone of Super Mario World it reimplements all parts of the original game and a bunch of mods added by Lunar Magic. The game is playable from start to end. Now is avaliable for Android with touch layout and editor
 
 You need a copy of the ROM to extract game resources (levels, images). Then once that's done, the ROM is no longer needed.
 
